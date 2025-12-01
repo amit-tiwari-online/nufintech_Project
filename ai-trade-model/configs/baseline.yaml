@@ -1,0 +1,30 @@
+# Baseline model configuration
+
+data:
+  path: "data/processed/merged_trades.csv"
+
+split:
+  train: 0.6
+  val: 0.2
+  test: 0.2
+
+model:
+  type: "random_forest"  # random_forest, xgboost, lightgbm
+  params:
+    n_estimators: 600
+    max_depth: 8
+    min_samples_split: 10
+    min_samples_leaf: 20
+    max_features: 0.25
+    class_weight: "balanced"
+    random_state: 42
+    n_jobs: -1
+    verbose: 1
+
+output:
+  model_dir: "models"
+  model_name: "rf_baseline_v1"
+
+logging:
+  level: "INFO"
+  file: "logs/training.log"
